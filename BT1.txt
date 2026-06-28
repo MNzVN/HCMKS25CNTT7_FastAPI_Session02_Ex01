@@ -1,0 +1,43 @@
+(1) Phân tích lỗi
+a. Trace luồng xử lý khi gọi /getStudents
+Client gửi request:
+GET /getStudents
+FastAPI gọi hàm:
+def get_students():
+Hàm trả về:
+return "Danh sach sinh vien: " + str(students)
+Client nhận được:
+"Danh sach sinh vien: ['An', 'Binh', 'Cuong']"
+b. Vì sao không nên trả về string?
+
+Vì frontend cần nhận dữ liệu dạng JSON Array để xử lý.
+
+Hiện tại API trả về string, nên frontend không thể duyệt danh sách trực tiếp.
+
+Sai:
+
+"Danh sach sinh vien: ['An', 'Binh', 'Cuong']"
+
+Đúng:
+
+[
+  "An",
+  "Binh",
+  "Cuong"
+]
+c. Lỗi thiết kế REST endpoint
+
+Endpoint hiện tại:
+
+/getStudents
+
+Chưa đúng chuẩn REST vì sử dụng động từ get trong URL.
+
+Nên đổi thành:
+
+GET /students
+
+Trong đó:
+
+GET là phương thức lấy dữ liệu.
+/students là tài nguyên sinh viên.
